@@ -14,7 +14,7 @@ It contains three self-contained modules, copied unchanged into every project, a
 | `example/` | Worked example: monthly boiler metrics per vessel from captain reports, one function per output column. | replace or delete |
 
 ```
-template/
+data-pipeline-template/
 ├── main.py                       what the project does: SETTINGS block + run()
 ├── db/                           module: databases                     (copy unchanged)
 ├── scheduler/                    module: once or on a schedule         (copy unchanged)
@@ -40,18 +40,18 @@ with the template (see [Updating a project from the template](#updating-a-projec
 
 ## 1. One-time: set up the template repository
 
-1. On GitHub, create an empty private repository `dskliros/template` (no README, no .gitignore).
+1. On GitHub, create an empty private repository `dskliros/data-pipeline-template` (no README, no .gitignore).
 2. On the Mac, put the files in place and add the certificate bundle (the one the risk engine uses):
 
    ```zsh
    cd ~/Projects                                   # or wherever your projects live
    unzip ~/Downloads/template.zip                  # creates ./template
-   cd template
+   mv template data-pipeline-template && cd data-pipeline-template
    cp /path/to/purchasing-risk-engine/secrets/global-bundle.pem certs/
    git init -b main
    git add -A
    git commit -m "Project template: db, scheduler, pipeline, example"
-   git remote add origin git@github.com:dskliros/template.git
+   git remote add origin git@github.com:dskliros/data-pipeline-template.git
    git push -u origin main
    ```
 
@@ -65,7 +65,7 @@ project verifies the database certificates without extra setup. `.gitignore` exc
 ## 2. New project, step by step
 
 ### On GitHub
-**dskliros/template → Use this template → Create a new repository**: owner dskliros, name, Private.
+**dskliros/data-pipeline-template → Use this template → Create a new repository**: owner dskliros, name, Private.
 
 ### On the Mac
 
@@ -444,7 +444,7 @@ Projects are copies: a fix to `db/`, `scheduler/` or `pipeline/` in the template
 itself. To bring a module up to date in a project:
 
 ```zsh
-git remote add template git@github.com:dskliros/template.git    # once per project
+git remote add template git@github.com:prominencemaritime/data-pipeline-template.git    # once per project
 git fetch template
 git diff HEAD template/main -- db/                              # what would change
 git checkout template/main -- db/                               # take the template's db/

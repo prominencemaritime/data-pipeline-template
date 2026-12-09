@@ -58,7 +58,7 @@ def read_csv_files(files: Iterable[str | Path] | None = None, **read_csv_kwargs)
     for path in paths:
         if not path.is_file():
             raise ConfigError(f"CSV file not found: {path}")
-        df = pd.read_csv(path, **read_csv_kwargs)
+        df = pd.read_csv(path, **read_csv_kwargs).copy()
         label = path.relative_to(s.data_dir) if path.is_relative_to(s.data_dir) else path
         log.info("read_csv_files: %d rows from %s", len(df), label)
         frames.append(_tag(df, f"csv:{label}"))
